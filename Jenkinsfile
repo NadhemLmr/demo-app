@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'Maven 3.8.8'
+        jdk 'JDK-17'
+    }
+
     stages {
         stage('Build') {
             steps {
@@ -23,6 +28,15 @@ pipeline {
                     sh 'mvn sonar:sonar'
                 }
             }
+        }
+    }
+
+    post {
+        success {
+            echo 'Build, tests and SonarQube analysis completed successfully!'
+        }
+        failure {
+            echo 'Something went wrong. Check the logs!'
         }
     }
 }
